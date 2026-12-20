@@ -8,35 +8,35 @@ web
 
 ## Users
 
-Assumption from the request: visitors evaluating a photographer's work, including prospective collaborators.
+أصحاب المطاعم والكافيهات والمتاجر والعلامات التجارية، إلى جانب الراغبين في تصوير البورتريه وتغطية المناسبات.
 
 ## Product Purpose
 
-Present a curated photography portfolio and let visitors browse projects, learn about the practice, and try a contact form. Success means the work is easy to explore on desktop and mobile.
+عرض أعمال المصور محمود كرم وخدماته وتجهيزاته، وتمكين الزائر من استكشاف الصور وبدء التواصل مباشرة عبر واتساب أو الهاتف أو إنستجرام.
 
 ## Positioning
 
-An editorial, image-led portfolio experience. No differentiating commercial claim has been provided.
+بورتوفوليو عربي للمصور وصانع المحتوى البصري محمود كرم، موجّه للأعمال التجارية والبورتريه والتغطية التوثيقية.
 
 ## Capabilities and Constraints
 
-The gallery filters by category and opens an accessible lightbox. Contact is a UI-only demo and does not transmit submissions. Portfolio entries, labels, and site configuration live in `src/data/portfolio.ts`.
+الموقع عربي باتجاه RTL. المعرض يعرض الصور المقدمة محليًا ويفلترها ويفتحها في نافذة وصولية. نموذج التواصل يجهز رسالة واتساب ولا يرسلها حتى يختار الزائر فتحها. بيانات الموقع والأعمال والخدمات والتجهيزات وروابط التواصل في `src/data/portfolio.ts`.
 
 ## Brand Commitments
 
-The request specifies a modern, minimalist, high-end dark design. No personal identity or branding has been supplied.
+الاسم والعلامة والهوية الزيتية الدافئة والصور وبيانات التواصل واردة في حزمة المواد التي قدمها المستخدم.
 
 ## Evidence on Hand
 
-There are no supplied photographs, biographies, or contact details. All artwork must remain visibly generic and locally rendered until replaced with appropriately licensed work.
+تتضمن الحزمة صورة شخصية وتسع صور أعمال وبيانات التواصل وروابط الشبكات الاجتماعية. الصور مرفقة من المستخدم وتستخدم محليًا ضمن الموقع.
 
 ## Product Principles
 
-- Let the portfolio lead.
-- Make browsing clear and keyboard accessible.
-- Keep all content responsive.
-- Never imply that placeholder artwork or contact behavior is real.
+- اجعل الأعمال المرئية محور التجربة.
+- سهّل التصفح والتواصل من الهاتف وسطح المكتب.
+- حافظ على وصولية التفاعلات بلوحة المفاتيح.
+- احترم نسب صور الأعمال وعرضها دون مطّ.
 
 ## Accessibility & Inclusion
 
-Use semantic landmarks, visible keyboard focus, accessible dialog controls, and responsive layouts.
+استخدم معالم دلالية وتركيزًا ظاهرًا وعناصر تحكم وصولية داخل نافذة الصور، مع تخطيط متجاوب.

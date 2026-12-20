@@ -1,16 +1,24 @@
-# Field / Form
+# محمود كرم — بورتوفوليو التصوير
 
-A dark, editorial photography portfolio shell built with React, TypeScript, Vite, and Tailwind CSS.
+موقع بورتوفوليو عربي باتجاه RTL مبني بـ React وTypeScript وVite وTailwind CSS، مع معرض أعمال للصور المقدمة ضمن الحزمة.
 
-All artwork is rendered from local CSS shapes as clearly labeled placeholders. There are no external image sources, real personal details, or outbound social links.
+الموقع المنشور: <https://ym6777890-design.github.io/karam/>
 
-## Run locally
+## التشغيل المحلي
 
 ```sh
 npm install
 npm run dev
 ```
 
-Create a production build with `npm run build`.
+أنشئ نسخة الإنتاج المحلية بالأمر `npm run build`.
 
-Portfolio copy and site-wide labels are in `src/data/portfolio.ts`. Replace the CSS artwork with properly licensed project images when real work is ready to be added.
+بيانات الموقع والأعمال والخدمات والتجهيزات وروابط التواصل مركزية في `src/data/portfolio.ts`. الصور محفوظة محليًا داخل `public/assets/`.
+
+لإنشاء نسخة GitHub Pages:
+
+```sh
+npm run build:pages
+```
+
+يبني سير العمل `.github/workflows/deploy.yml` نسخة الموقع تلقائيًا عند الدفع إلى `main`.

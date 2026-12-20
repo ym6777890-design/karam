@@ -1,47 +1,81 @@
 import { useState, type FormEvent } from "react";
-import { siteConfig } from "../data/portfolio";
+import { projectTypes, siteConfig } from "../data/portfolio";
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [fallbackUrl, setFallbackUrl] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const message = [
+      "مرحبًا محمود، أرغب في الاستفسار عن مشروع تصوير.",
+      `الاسم: ${String(data.get("name") ?? "").trim()}`,
+      `نوع المشروع: ${String(data.get("projectType") ?? "").trim()}`,
+      `رقم التواصل: ${String(data.get("phone") ?? "").trim()}`,
+      `تفاصيل المشروع: ${String(data.get("details") ?? "").trim()}`,
+    ].join("\n");
+    const url = `${siteConfig.whatsappHref}?text=${encodeURIComponent(message)}`;
+    setFallbackUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <section className="contact section-wrap page-gutter" id="contact" aria-labelledby="contact-title">
+    <section className="contact section-wrap page-gutter reveal" id="contact" aria-labelledby="contact-title">
       <div className="contact__intro">
-        <p className="eyebrow">The next frame</p>
+        <p className="eyebrow">لنبدأ من فكرتك</p>
         <h2 id="contact-title">{siteConfig.contactTitle}</h2>
         <p>{siteConfig.contactDescription}</p>
-        <p className="contact__note">
-          <span className="eyebrow__dot" aria-hidden="true" />
-          Demo only — no message is transmitted.
-        </p>
+        <div className="contact-links">
+          <a className="contact-link contact-link--primary" href={siteConfig.whatsappHref} target="_blank" rel="noreferrer">
+            <span>واتساب</span><span aria-hidden="true">↗</span>
+          </a>
+          <a className="contact-link" href={siteConfig.phoneHref}>
+            <span dir="ltr">{siteConfig.phoneDisplay}</span><span aria-hidden="true">↗</span>
+          </a>
+          <a className="contact-link" href={siteConfig.instagramUrl} target="_blank" rel="noreferrer">
+            <span dir="ltr">{siteConfig.instagramHandle}</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
       <form className="contact-form" onSubmit={handleSubmit}>
+        <div className="contact-form__row">
+          <label>
+            <span>الاسم</span>
+            <input autoComplete="name" name="name" placeholder="اسمك" required />
+          </label>
+          <label>
+            <span>نوع المشروع</span>
+            <select defaultValue="" name="projectType" required>
+              <option disabled value="">اختر نوع المشروع</option>
+              {projectTypes.map((type) => <option key={type} value={type}>{type}</option>)}
+            </select>
+          </label>
+        </div>
         <label>
-          <span>Your name</span>
-          <input autoComplete="name" name="name" placeholder="Name" required />
+          <span>رقم التواصل</span>
+          <input autoComplete="tel" inputMode="tel" name="phone" placeholder="رقم الهاتف" required />
         </label>
         <label>
-          <span>Your email</span>
-          <input autoComplete="email" name="email" placeholder="Email address" required type="email" />
-        </label>
-        <label>
-          <span>A few words</span>
-          <textarea name="message" placeholder="Tell us what you have in mind" required rows={3} />
+          <span>تفاصيل سريعة</span>
+          <textarea name="details" placeholder="ما الذي ترغب في تصويره؟" required rows={3} />
         </label>
         <div className="contact-form__submit">
-          <button className="submit-button" type="submit">
-            <span>{submitted ? "Try again" : "Send a note"}</span>
-            <span aria-hidden="true">↗</span>
+          <button className="button button--olive submit-button" type="submit">
+            جهّز رسالة واتساب <span aria-hidden="true">↗</span>
           </button>
-          <p aria-live="polite" className="form-status" role="status">
-            {submitted ? "Thanks — this demo form does not send or save your message." : ""}
+          <p className="form-status" role="status" aria-live="polite">
+            {fallbackUrl
+              ? "إذا لم يفتح واتساب تلقائيًا، استخدم الرابط لإرسال رسالتك:"
+              : "لن تُرسل البيانات إلا عند اختيارك زر واتساب."}
           </p>
+          {fallbackUrl && (
+            <a className="text-link contact-form__fallback" href={fallbackUrl} rel="noreferrer" target="_blank">
+              فتح رسالة واتساب <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </form>
     </section>

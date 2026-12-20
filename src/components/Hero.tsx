@@ -1,6 +1,5 @@
-import type { PortfolioProject } from "../data/portfolio";
-import { siteConfig } from "../data/portfolio";
 import Artwork from "./Artwork";
+import { siteConfig, type PortfolioProject } from "../data/portfolio";
 
 interface HeroProps {
   feature: PortfolioProject;
@@ -8,33 +7,36 @@ interface HeroProps {
 
 export default function Hero({ feature }: HeroProps) {
   return (
-    <section className="hero page-gutter" id="top" aria-labelledby="hero-title">
+    <section className="hero page-gutter" aria-labelledby="hero-title">
       <div className="hero__copy">
-        <p className="eyebrow">
-          <span className="eyebrow__dot" aria-hidden="true" />
-          {siteConfig.heroNote}
-        </p>
+        <p className="eyebrow"><span className="eyebrow__mark" />{siteConfig.profession}</p>
         <h1 id="hero-title">{siteConfig.heroTitle}</h1>
         <p className="hero__description">{siteConfig.heroDescription}</p>
-        <a className="text-link hero__link" href="#work">
-          Explore the archive <span aria-hidden="true">↓</span>
-        </a>
-        <p className="hero__edition">Independent image-making / 2024—25</p>
+        <div className="hero__actions">
+          <a className="button button--olive" href="#work">
+            استعرض الأعمال <span aria-hidden="true">←</span>
+          </a>
+          <a className="button button--quiet" href={siteConfig.whatsappHref} target="_blank" rel="noreferrer">
+            تواصل عبر واتساب <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p className="hero__caption">صورة تتذكرها، لأنها شعرت بشيء.</p>
       </div>
       <div className="hero__visual">
-        <div className="hero__visual-note">
-          <span>Featured study</span>
-          <span>№ 01 / 08</span>
+        <Artwork
+          className="hero__image"
+          fetchPriority="high"
+          loading="eager"
+          project={feature}
+        />
+        <div className="hero__image-card">
+          <span>من أرشيف البورتريه</span>
+          <span aria-hidden="true">✳</span>
         </div>
-        <Artwork project={feature} className="hero__artwork" />
-        <div className="hero__visual-caption">
-          <span>{feature.title}</span>
-          <span>{feature.year}</span>
-        </div>
-        <span className="hero__orbit" aria-hidden="true" />
+        <span className="hero__side-label" aria-hidden="true">صورة · حكاية · أثر</span>
       </div>
-      <a className="hero__scroll" href="#work" aria-label="Scroll to selected work">
-        <span aria-hidden="true">↓</span>
+      <a className="hero__scroll" href="#about" aria-label="اكتشف المزيد">
+        <span>اكتشف الحكاية</span><span aria-hidden="true">↓</span>
       </a>
     </section>
   );

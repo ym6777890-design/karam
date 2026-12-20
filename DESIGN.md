@@ -1,21 +1,21 @@
-# Design system
+# نظام التصميم
 
-## Direction
+## الاتجاه
 
-An image-archive interface for a portfolio: near-black surrounds, warm ivory type, fine graphite rules, and a restrained rust accent. The artwork remains the focal point; every frame is original CSS composition and explicitly labeled as placeholder artwork.
+بورتوفوليو تصوير عربي تحريري، دافئ وواضح. الخلفية أوف وايت، الأسطح بيج رملي، والزيتوني يحدد الأفعال والروابط. صور المصور الحقيقية تقود الصفحة؛ لا إطارات تجريدية أو صور خارجية.
 
-## Typography
+## الخطوط
 
-Use a quiet system sans for navigation, metadata, and body copy. Display titles use a crisp editorial serif/sans contrast without a remote font dependency. Keep display measure short and body measure comfortable.
+تستخدم الواجهة خطوط النظام العربية لتجنب تحميل خطوط بعيدة. العناوين الكبيرة هادئة وذات طابع تحريري، والنصوص الوظيفية واضحة على جميع المقاسات.
 
-## Layout
+## التخطيط
 
-Use generous page gutters, clear section breaks, and an asymmetric twelve-column gallery that becomes two columns on smaller screens. The sticky navigation remains compact and readable.
+اتجاه المستند RTL. شبكة الأعمال غير متماثلة وتتحول إلى عمودين على الهاتف. التنقل ثابت في الأعلى مع زر حجز واضح، وتتباعد أقسام الخدمات والتجهيزات والتواصل بوضوح.
 
-## Interaction
+## التفاعل
 
-Gallery filters are buttons. Project frames open a focus-managed lightbox with close, previous, next, and Escape support. The contact form is a local UI demonstration and never sends information.
+فلاتر المعرض أزرار قابلة للوحة المفاتيح. الصورة تفتح نافذة وصولية تدعم السابق والتالي وEscape وحصر التركيز واستعادته. نموذج التواصل يفتح رسالة واتساب فقط بعد إرساله صراحة من الزائر.
 
-## Accessibility
+## الوصول
 
-Use semantic landmarks, labeled controls, keyboard-operable actions, high-contrast text, reduced-motion support, visible focus, and responsive type and spacing.
+استخدم معالم دلالية وتسميات عربية، وتركيزًا ظاهرًا، وحركة مخففة بحسب تفضيل النظام، وصورًا ذات نسب محفوظة وتخطيًا مناسبًا للمحتوى.

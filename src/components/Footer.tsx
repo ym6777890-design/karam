@@ -3,19 +3,15 @@ import { siteConfig } from "../data/portfolio";
 export default function Footer() {
   return (
     <footer className="site-footer page-gutter">
-      <a className="wordmark wordmark--footer" href="#top" aria-label="Back to top">
-        <span className="wordmark__symbol" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
-        <span>
+      <a className="wordmark wordmark--footer" href="#top" aria-label="العودة إلى أعلى الصفحة">
+        <span className="wordmark__seal" aria-hidden="true">م</span>
+        <span className="wordmark__copy">
           <strong>{siteConfig.name}</strong>
-          <small>{siteConfig.footerLine}</small>
+          <small>Photography · Visual stories</small>
         </span>
       </a>
-      <p>Portfolio concept · {new Date().getFullYear()}</p>
-      <a className="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <p>© 2026 {siteConfig.copyright}</p>
+      <a className="footer-top" href="#top">إلى الأعلى <span aria-hidden="true">↑</span></a>
     </footer>
   );
 }

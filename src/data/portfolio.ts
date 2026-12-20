@@ -1,127 +1,192 @@
-export type ProjectCategory = "Portraits" | "Places" | "Objects" | "Studies";
-export type ArtComposition = "arch" | "horizon" | "orbit" | "still-life" | "columns";
-export type ProjectScale = "wide" | "portrait" | "balanced";
+export type ProjectCategory = "بورتريه فني" | "شارع وتوثيقي" | "مناسبات";
+export type GalleryCategory = "الكل" | ProjectCategory;
 
 export interface PortfolioProject {
   id: string;
   title: string;
   category: ProjectCategory;
-  year: string;
-  medium: string;
-  palette: readonly [string, string, string];
-  composition: ArtComposition;
-  scale: ProjectScale;
+  image: string;
+  alt: string;
   description: string;
 }
 
-export const categories = ["All", "Portraits", "Places", "Objects", "Studies"] as const;
-export type GalleryCategory = (typeof categories)[number];
+export const categories: GalleryCategory[] = [
+  "الكل",
+  "بورتريه فني",
+  "شارع وتوثيقي",
+  "مناسبات",
+];
+
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export const siteConfig = {
-  name: "Field / Form",
-  descriptor: "Image archive",
-  heroTitle: "The shape of a moment.",
+  name: "محمود كرم",
+  englishName: "Mahmoud Karam",
+  profession: "مصور فوتوغرافي وصانع محتوى بصري",
+  instagramHandle: "@mahmoudkaram.ph",
+  instagramUrl: "https://www.instagram.com/mahmoudkaram.ph?dmpr=MWd5b2dsN20yMHpoMg==",
+  phoneDisplay: "01126333656",
+  phoneHref: "tel:+201126333656",
+  whatsappNumber: "201126333656",
+  whatsappHref: "https://wa.me/201126333656",
+  profileImage: asset("assets/owner/mahmoud-karam-profile.jpg"),
+  heroTitle: "أحوّل التفاصيل إلى صور تحكي قصتك.",
   heroDescription:
-    "A collection of quiet studies in light, form, and the spaces between.",
-  heroNote: "Independent image-making · Selected studies",
-  aboutTitle: "Looking is a way of staying.",
+    "تصوير فوتوغرافي ومحتوى بصري للمطاعم والكافيهات والمتاجر، برؤية دافئة تُظهر روح المكان وتفاصيله.",
+  aboutTitle: "صورة صادقة، بتفاصيل تستحق أن تُرى.",
   aboutCopy:
-    "The most interesting frame is often the one just before anything happens. This portfolio is a small study in attention—built around changing light, tactile surfaces, and a sense of space.",
+    "أنا محمود كرم، مصور فوتوغرافي وصانع محتوى بصري. أبحث في كل مشروع عن التفاصيل الصغيرة التي تمنح المكان شخصيته؛ ضوء على طاولة، ملمس منتج، أو لحظة عفوية لا تتكرر.",
   aboutDetail:
-    "The work moves between portraits, places, and still-life compositions, always searching for the detail that makes an ordinary scene feel newly seen.",
-  contactTitle: "Have a frame in mind?",
+    "أعمل على صور ومقاطع قصيرة تناسب هوية المشروع وتقرّب تجربته من الناس، من أول فكرة التصوير وحتى اختيار اللقطات النهائية.",
+  servicesTitle: "ماذا يمكننا أن نصنع معًا؟",
+  gearTitle: "عدة خفيفة، ورؤية واضحة.",
+  reasonsTitle: "الفرق في طريقة النظر.",
+  galleryTitle: "صور تحكي الحكاية.",
+  galleryDescription:
+    "لقطات مختارة من أرشيف البورتريه والتوثيق. تتوفر نماذج المطاعم والكافيهات والمتاجر عند الطلب أو عبر إنستجرام.",
+  contactTitle: "لنجعل فكرتك الإطار القادم.",
   contactDescription:
-    "Use this sample form to explore the interface. Submissions are not sent or stored.",
-  footerLine: "A quieter way to look.",
+    "احكِ لي قليلًا عن مشروعك، وسأجهّز رسالة واتساب بالتفاصيل لتكمل التواصل مباشرة.",
+  copyright: "محمود كرم للتصوير الفوتوغرافي",
 } as const;
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    id: "soft-geometry",
-    title: "Soft Geometry",
-    category: "Objects",
-    year: "2025",
-    medium: "Form study",
-    palette: ["#b48061", "#645e4f", "#d0b592"],
-    composition: "arch",
-    scale: "portrait",
-    description: "Abstract arch shapes in muted clay and olive tones.",
+    id: "newspaper-portrait",
+    title: "حكاية من ورق",
+    category: "شارع وتوثيقي",
+    image: asset("assets/portfolio/01-editorial-newspaper-sepia.jpg"),
+    alt: "رجل يقرأ صحيفة في لقطة توثيقية بطابع سيبيا",
+    description: "بورتريه توثيقي يترك للحظة اليومية أن تحكي تفاصيلها.",
   },
   {
-    id: "tide-study",
-    title: "Tide Study",
-    category: "Places",
-    year: "2025",
-    medium: "Landscape study",
-    palette: ["#647976", "#b8aa8a", "#d6c6a9"],
-    composition: "horizon",
-    scale: "balanced",
-    description: "Layered horizon shapes in soft blue-green and sand.",
+    id: "palm-shadows",
+    title: "ظلال النخيل",
+    category: "بورتريه فني",
+    image: asset("assets/portfolio/02-portrait-palm-shadows.jpg"),
+    alt: "بورتريه خارجي تحت ظلال سعف النخيل",
+    description: "ضوء وظلال طبيعية تمنح البورتريه عمقًا وهدوءًا.",
   },
   {
-    id: "passing-shape",
-    title: "A Passing Shape",
-    category: "Portraits",
-    year: "2024",
-    medium: "Figure study",
-    palette: ["#986c5b", "#302d2b", "#c89d7a"],
-    composition: "orbit",
-    scale: "wide",
-    description: "An abstract silhouette framed by a warm circular form.",
+    id: "eyes-and-light",
+    title: "نافذة إلى الضوء",
+    category: "بورتريه فني",
+    image: asset("assets/portfolio/03-closeup-child-eyes.jpg"),
+    alt: "لقطة قريبة لطفل مع تركيز على العينين",
+    description: "لقطة قريبة تحتفي بتعابير الوجه وتفاصيل النظرة.",
   },
   {
-    id: "quiet-arrangement",
-    title: "Quiet Arrangement",
-    category: "Objects",
-    year: "2025",
-    medium: "Still life study",
-    palette: ["#8a8066", "#373d35", "#c6b89a"],
-    composition: "still-life",
-    scale: "wide",
-    description: "A geometric still life of overlapping forms.",
+    id: "window-moment",
+    title: "لحظة عند النافذة",
+    category: "بورتريه فني",
+    image: asset("assets/portfolio/04-candid-toddler-window.jpg"),
+    alt: "طفل يطل من نافذة بإضاءة طبيعية ناعمة",
+    description: "لحظة عفوية بضوء ناعم وتكوين يترك للمشهد مساحته.",
   },
   {
-    id: "late-light",
-    title: "Late Light",
-    category: "Places",
-    year: "2024",
-    medium: "Light study",
-    palette: ["#bf835d", "#55484a", "#dfb990"],
-    composition: "columns",
-    scale: "portrait",
-    description: "Warm vertical shapes against a muted dusk-colored ground.",
+    id: "wood-and-smile",
+    title: "ابتسامة وخشب دافئ",
+    category: "بورتريه فني",
+    image: asset("assets/portfolio/05-portrait-boy-wooden-door.jpg"),
+    alt: "طفل مبتسم أمام باب خشبي دافئ اللون",
+    description: "بورتريه بسيط يجمع تعبيرًا طبيعيًا بخلفية غنية بالملمس.",
   },
   {
-    id: "still-moving",
-    title: "Still / Moving",
-    category: "Studies",
-    year: "2025",
-    medium: "Motion study",
-    palette: ["#8a9b91", "#3c4d48", "#d4cdb9"],
-    composition: "orbit",
-    scale: "balanced",
-    description: "Soft overlapping circular shapes in sage and stone.",
+    id: "brick-and-daylight",
+    title: "ضوء الحارة",
+    category: "شارع وتوثيقي",
+    image: asset("assets/portfolio/06-fullbody-boy-brick-wall.jpg"),
+    alt: "طفل يقف أمام جدار طوب في ضوء النهار",
+    description: "لقطة كاملة تستفيد من خطوط المكان وضوء النهار.",
   },
   {
-    id: "open-interval",
-    title: "Open Interval",
-    category: "Portraits",
-    year: "2024",
-    medium: "Figure study",
-    palette: ["#a37764", "#66574b", "#d1b598"],
-    composition: "arch",
-    scale: "balanced",
-    description: "An open arch composition in warm neutral colors.",
+    id: "street-smile",
+    title: "ابتسامة في الطريق",
+    category: "شارع وتوثيقي",
+    image: asset("assets/portfolio/07-street-portrait-smiling-boy.jpg"),
+    alt: "بورتريه شارع عفوي لطفل مبتسم بجانب سور معدني",
+    description: "بورتريه شارع عفوي يوازن بين الشخصية واتساع المشهد.",
   },
   {
-    id: "salt-lines",
-    title: "Salt Lines",
-    category: "Studies",
-    year: "2025",
-    medium: "Surface study",
-    palette: ["#8a9488", "#4b5a56", "#c9bea6"],
-    composition: "horizon",
-    scale: "wide",
-    description: "Fine horizontal layers in sea glass and stone colors.",
+    id: "urban-lines",
+    title: "إيقاع المدينة",
+    category: "شارع وتوثيقي",
+    image: asset("assets/portfolio/08-urban-portrait-metal-gate.jpg"),
+    alt: "بورتريه حضري مع خطوط بوابة معدنية في الخلفية",
+    description: "خطوط حضرية وعمق ميدان يوجهان العين إلى الشخصية.",
+  },
+  {
+    id: "birthday",
+    title: "يوم من الفرح",
+    category: "مناسبات",
+    image: asset("assets/portfolio/09-event-birthday-celebration.jpg"),
+    alt: "احتفال عيد ميلاد مع كعكة وزينة وأجواء مبهجة",
+    description: "توثيق دافئ لتفاصيل الاحتفال واللحظة التي تجمع الحاضرين.",
   },
 ];
+
+export const services = [
+  {
+    number: "01",
+    title: "تصوير المطاعم",
+    description:
+      "تفاصيل الأطباق، أجواء المكان، وتجربة الضيافة في صور تشجّع الناس على الزيارة.",
+  },
+  {
+    number: "02",
+    title: "تصوير الكافيهات",
+    description:
+      "القهوة والمشروبات وروح المكان، مع مقاطع قصيرة مناسبة لحسابات التواصل.",
+  },
+  {
+    number: "03",
+    title: "تصوير المتاجر والبراندات",
+    description:
+      "صور منتجات مرتّبة ومتناسقة مع الهوية البصرية، من اللقطة القريبة حتى مشهد العرض.",
+  },
+  {
+    number: "04",
+    title: "بورتريه ومناسبات",
+    description:
+      "لقطات إنسانية وتوثيق عفوي يحفظ أجواء المناسبة وتفاصيلها.",
+  },
+] as const;
+
+export const gear = [
+  {
+    number: "01",
+    title: "iPhone 17 Pro Max",
+    description:
+      "عدة تصوير محمولة لالتقاط الصور ومحتوى الفيديو بتفاصيل واضحة وألوان طبيعية.",
+    icon: "camera",
+  },
+  {
+    number: "02",
+    title: "إضاءة محمولة",
+    description:
+      "إضاءة مرنة لضبط الجو البصري وإبراز تفاصيل الأطباق والمشروبات والمنتجات.",
+    icon: "light",
+  },
+  {
+    number: "03",
+    title: "Gimbal",
+    description:
+      "تثبيت وحركة انسيابية للمقاطع القصيرة والجولات داخل المكان.",
+    icon: "motion",
+  },
+] as const;
+
+export const reasons = [
+  "رؤية بصرية تخدم هدف المشروع",
+  "ألوان دافئة ومتناسقة مع المكان",
+  "مرونة في التنفيذ والتسليم",
+  "اهتمام بالتفاصيل من الفكرة إلى اللقطة",
+] as const;
+
+export const projectTypes = [
+  "مطعم",
+  "كافيه",
+  "متجر أو علامة تجارية",
+  "بورتريه أو مناسبة",
+  "أخرى",
+] as const;
