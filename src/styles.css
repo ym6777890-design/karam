@@ -1261,6 +1261,10 @@ a {
     padding: 0.8rem 0.8rem 2.8rem;
   }
 
+  .hero__side-label {
+    display: none;
+  }
+
   .hero__image-card {
     right: -0.9rem;
     bottom: 1.5rem;
